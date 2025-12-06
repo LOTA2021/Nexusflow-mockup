@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow Mobile App Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Custom styles for the mobile frame and overall look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* Very dark background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #app-frame {
+            width: 100%;
+            max-width: 400px; /* Standard phone width */
+            height: 800px; /* Standard phone height */
+            background-color: #0f172a; /* Slate 900 - Dark Blue */
+            border-radius: 40px;
+            box-shadow: 0 0 0 8px #1e293b, 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+       
+        /* Utility for the AI logo text */
+        .ai-logo-text {
+            color: #4ade80; /* Vibrant Green */
+            background: -webkit-linear-gradient(45deg, #38bdf8, #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Screen switching styles */
+        .app-screen {
+            display: none;
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+            scrollbar-width: none; /* Hide scrollbar for clean look */
+        }
+        .app-screen::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Active screen */
+        .app-screen.active {
+            display: block;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation button styles */
+        .nav-button {
+            transition: all 0.2s;
+            color: #475569; /* Slate 600 - Inactive */
+        }
+        .nav-button.active {
+            color: #38bdf8; /* Sky 400 - Active Blue */
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div id="app-frame">
+        <!-- Status Bar Mockup -->
+        <div class="p-3 flex justify-between items-center text-xs text-slate-400 bg-slate-900 border-b border-slate-800">
+            <span>9:41 AM</span>
+            <span class="font-bold text-lg ai-logo-text">NexusFlow</span>
+            <span><i class="fas fa-wifi"></i> 100%</span>
+        </div>
+
+        <!-- SCREEN 1: DASHBOARD (CLARITY) -->
+        <div id="screen-dashboard" class="app-screen active">
+            <h2 class="text-2xl font-bold text-slate-100 mb-6">Overview</h2>
+           
+            <!-- Net Worth Widget -->
+            <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6">
+                <p class="text-sm text-slate-400 mb-1">Total Consolidated Net Worth</p>
+                <h1 class="text-4xl font-extrabold text-slate-50 mb-4">$154,321<span class="text-2xl text-green-400 font-normal ml-2">+0.8%</span></h1>
+               
+                <div class="flex justify-between text-center text-sm">
+                    <div>
+                        <p class="text-slate-400">Cash Flow</p>
+                        <p class="text-green-400 font-semibold">$3,100</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400">Total Debt</p>
+                        <p class="text-red-400 font-semibold">$12,500</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400">Invested</p>
+                        <p class="text-blue-400 font-semibold">$98,000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Aggregation (The Clarity Solution) -->
+            <h3 class="text-xl font-semibold text-slate-200 mb-3">All Accounts (4/4 Linked)</h3>
+            <div class="space-y-3">
+                <!-- Account 1 -->
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-building-columns text-blue-400 w-6"></i>
+                        <span class="ml-3 text-slate-300">Checking (Flow)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$5,280</span>
+                </div>
+                <!-- Account 2 -->
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-sack-dollar text-green-400 w-6"></i>
+                        <span class="ml-3 text-slate-300">High-Yield Savings</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$38,000</span>
+                </div>
+                 <!-- Account 3 -->
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-chart-line text-purple-400 w-6"></i>
+                        <span class="ml-3 text-slate-300">Brokerage (Vanguard)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$98,041</span>
+                </div>
+                <!-- Account 4 -->
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-credit-card text-red-400 w-6"></i>
+                        <span class="ml-3 text-slate-300">Credit Card (Debt)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">-$12,500</span>
+                </div>
+            </div>
+           
+            <!-- AI Action Insights (New Section) -->
+            <h3 class="text-xl font-semibold text-slate-200 mb-3 mt-6">AI Action Insights</h3>
+            <div class="space-y-4 mb-4">
+                <!-- Tip 1: Savings (AI insight) -->
+                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-green-400">
+                    <p class="text-slate-400 text-sm mb-1">Savings Opportunity</p>
+                    <p class="text-slate-200 font-medium">Your buffer remains high. Move an extra **$500** to your high-yield savings account now for maximum interest earnings.</p>
+                </div>
+                <!-- Tip 2: Expense (AI insight) -->
+                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-yellow-400">
+                    <p class="text-slate-400 text-sm mb-1">Spending Insight</p>
+                    <p class="text-slate-200 font-medium">You haven't used 'Prime Stream' in 90 days. **Cancel and save $180/year.**</p>
+                </div>
+            </div>
+           
+        </div>
+
+        <!-- SCREEN 2: ALLOCATION (SMART FLOW) -->
+        <div id="screen-allocation" class="app-screen">
+            <h2 class="text-2xl font-bold text-slate-100 mb-6">Smart Allocation Engine</h2>
+           
+            <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6">
+                <p class="text-sm text-slate-400 mb-3">Next Payday Allocation (Nov 25th)</p>
+                <h3 class="text-3xl font-bold text-slate-50 mb-4">Total Income: $6,500.00</h3>
+                <p class="text-sm text-green-400 font-semibold">AI Calculated Allocation Complete</p>
+                <div class="h-6 mt-4 rounded-lg overflow-hidden flex shadow-inner">
+                    <!-- Simulate Bar Chart based on 6500 -->
+                    <!-- Bills/Fixed: 3000 (46%) -->
+                    <div style="width: 46%;" class="bg-blue-600"></div>
+                    <!-- Savings: 1500 (23%) -->
+                    <div style="width: 23%;" class="bg-green-600"></div>
+                    <!-- Investing: 1000 (15%) -->
+                    <div style="width: 15%;" class="bg-purple-600"></div>
+                    <!-- Spending/Buffer: 1000 (15%) -->
+                    <div style="width: 16%;" class="bg-slate-500"></div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-slate-200 mb-3">Distribution Summary</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 mr-3"></span>
+                        <span class="text-slate-300">Fixed Expenses (Bills)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$3,000</span>
+                </div>
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-green-600 mr-3"></span>
+                        <span class="text-slate-300">Goal Savings (Emergency Fund)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$1,500</span>
+                </div>
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-purple-600 mr-3"></span>
+                        <span class="text-slate-300">Investment Allocation (VOO)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$1,000</span>
+                </div>
+                <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-slate-500 mr-3"></span>
+                        <span class="text-slate-300">Remaining Buffer (Spending)</span>
+                    </div>
+                    <span class="text-slate-100 font-medium">$1,000</span>
+                </div>
+            </div>
+           
+        </div>
+
+        <!-- SCREEN 3: COACH/RECOMMENDATIONS -->
+        <div id="screen-coach" class="app-screen">
+            <h2 class="text-2xl font-bold text-slate-100 mb-6">AI Coach & Guidance</h2>
+           
+            <!-- Investment Steering Recommendation -->
+            <div class="bg-slate-700/60 p-4 rounded-2xl border-l-4 border-purple-400 shadow-lg mb-6">
+                <div class="flex items-center mb-2">
+                    <i class="fa-solid fa-robot text-purple-400 mr-2"></i>
+                    <p class="text-sm font-semibold text-purple-300">Investment Steering Alert</p>
+                </div>
+                <p class="text-lg text-slate-100 mb-3">Your risk profile suggests you are overweight in tech. **Rebalance $1,500** into a broad market ETF (e.g., VTI) today.</p>
+                <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl text-sm transition">
+                    Execute Rebalance Now
+                </button>
+            </div>
+
+            <h3 class="text-xl font-semibold text-slate-200 mb-3">Actionable Guidance</h3>
+            <div class="space-y-4">
+                <!-- Tip 1: Debt (Contextual Coaching) - KEPT HERE -->
+                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-red-400">
+                    <p class="text-slate-400 text-sm mb-1">Contextual Lesson (Credit Card)</p>
+                    <p class="text-slate-200 font-medium">Your current credit card debt interest rate is 21.9%. You are pre-approved for a loan at 14.5%. <span class="text-red-400 font-bold">Refinance today and save ~$60/mo.</span></p>
+                </div>
+                 <!-- Tip 2: Extra Savings/Spending tips were moved to Dashboard -->
+                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-blue-400">
+                    <p class="text-slate-400 text-sm mb-1">Financial Coach Q&A</p>
+                    <p class="text-slate-200 font-medium">Ask NexusFlow any question about finance or investing for instant, personalized answers.</p>
+                </div>
+            </div>
+        </div>
+       
+        <!-- Navigation Bar -->
+        <div class="h-20 bg-slate-900 border-t border-slate-800 flex justify-around items-center px-4">
+            <button class="nav-button active" data-screen="dashboard">
+                <i class="fa-solid fa-cube text-2xl"></i>
+                <p class="text-xs mt-1">Clarity</p>
+            </button>
+            <button class="nav-button" data-screen="allocation">
+                <i class="fa-solid fa-arrow-up-right-dots text-2xl"></i>
+                <p class="text-xs mt-1">Flow</p>
+            </button>
+            <button class="nav-button" data-screen="coach">
+                <i class="fa-solid fa-lightbulb text-2xl"></i>
+                <p class="text-xs mt-1">Coach</p>
+            </button>
+            <button class="nav-button" data-screen="profile" disabled>
+                <i class="fa-solid fa-user text-2xl"></i>
+                <p class="text-xs mt-1">Profile</p>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const screens = document.querySelectorAll('.app-screen');
+
+            function switchScreen(targetScreenId) {
+                // Deactivate all screens
+                screens.forEach(screen => {
+                    screen.classList.remove('active');
+                    screen.scrollTop = 0; // Reset scroll position
+                });
+
+                // Activate the target screen
+                const targetScreen = document.getElementById(`screen-${targetScreenId}`);
+                if (targetScreen) {
+                    targetScreen.classList.add('active');
+                }
+
+                // Update navigation button styles
+                navButtons.forEach(button => {
+                    button.classList.remove('active');
+                    if (button.getAttribute('data-screen') === targetScreenId) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+
+            // Event listeners for navigation buttons
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const screenId = button.getAttribute('data-screen');
+                    if (screenId && !button.disabled) {
+                        switchScreen(screenId);
+                    }
+                });
+            });
+
+            // Set initial screen
+            switchScreen('dashboard');
+        });
+    </script>
+</body>
+</html>
